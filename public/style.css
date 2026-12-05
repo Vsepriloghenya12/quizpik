@@ -101,3 +101,17 @@ input[type=range]::-moz-range-track{height:4px;background:#51465e;border-radius:
 #app[data-view="admin"] .order{border:0;background:#241a35;border-radius:7px;padding:10px;margin:7px 0}
 #app[data-view="mine"] .panel{background:#241a35;border-radius:7px;padding:10px;margin-bottom:8px}
 @media(max-width:370px){.panel{padding-bottom:0}.players-section{padding:9px var(--gutter)}#app[data-view="admin"] .order{padding:9px}}
+
+/* Booking acknowledgement and organizer contact. */
+#booking-success{box-sizing:border-box;width:min(380px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:22px 18px 16px;border:0;border-radius:16px;background:#302441;color:#faf7ff;text-align:center;box-shadow:0 12px 50px #0007}
+#booking-success::backdrop{background:#100a1ccc}
+#booking-success .success-symbol{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 10px;border-radius:50%;background:#ffcf61;color:#281c28}
+.success-symbol svg{width:26px;height:26px}
+#booking-success h2{font-size:23px;margin:0 0 7px;line-height:1.2}
+#booking-success p{font-size:14px;line-height:1.4;margin:0 0 12px}
+#booking-success .muted{font-size:12px}
+.success-summary{display:flex;flex-direction:column;gap:4px;padding:10px 0;margin:0 0 10px;background:#241a35;border-radius:8px;font-size:14px}
+.success-summary strong{color:#ffcf61}
+.customer-name{font-weight:550;margin:5px 0}
+.customer-contact{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;margin:4px auto 8px;padding:9px 12px;border-radius:8px;background:#ffcf61;color:#281c28;font-size:13px;font-weight:650;text-decoration:none}
+.customer-contact .icon{width:16px;height:16px}
