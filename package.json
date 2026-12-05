@@ -1,1 +1,1 @@
-{"name":"quizpik","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22.13"},"scripts":{"start":"node server.mjs","test":"node --test test.mjs channel-test.mjs contact-test.mjs calendar-test.mjs"}}
+{"name":"quizpik","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22.13"},"scripts":{"start":"node server.mjs","test":"node --test test.mjs channel-test.mjs contact-test.mjs calendar-test.mjs admin-auth-test.mjs"}}
