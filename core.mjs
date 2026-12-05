@@ -6,3 +6,17 @@ export function interval(date,time,q){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^\
 export const overlaps=(a,b)=>a.from<b.to&&a.to>b.from;
 export const today=()=>new Date(Date.now()+10800000).toISOString().slice(0,10);
 export function slots(date,q,s,busy,now=Date.now()){let [h,m]=s.open.split(':').map(Number),[eh,em]=s.close.split(':').map(Number),result=[];for(let t=h*60+m;t+q.duration<=eh*60+em;t+=30){const time=`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`,i=interval(date,time,q);if(i.from>=now&&!busy.some(b=>overlaps(i,b)))result.push(time);}return result;}
+
+export function monthAvailability(month,q,s,busy,now=Date.now()){
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))throw Error('Некорректный месяц');
+ const [y,m]=month.split('-').map(Number);
+ if(y<2000||y>2100)throw Error('Некорректный месяц');
+ const days=new Date(Date.UTC(y,m,0)).getUTCDate(),current=new Date(now+10800000).toISOString().slice(0,10),result={};
+ for(let i=1;i<=days;i++){
+  const date=month+'-'+String(i).padStart(2,'0');
+  if(date<current){result[date]='past';continue;}
+  const free=slots(date,q,s,busy,now),possible=slots(date,q,s,[],now);
+  result[date]=!free.length?'busy':free.length<possible.length?'partial':'free';
+ }
+ return result;
+}

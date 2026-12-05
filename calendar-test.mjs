@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {defaults,quote,interval,slots,monthAvailability} from './core.mjs';
+const date='2027-01-15',now=Date.parse('2027-01-01T00:00:00+03:00'),q=quote({players:16,location:'local'},defaults);
+test('month: green free, orange partially occupied, red no suitable starts',()=>{const busy=[interval(date,'15:00',q),{from:Date.parse('2027-01-16T00:00:00+03:00'),to:Date.parse('2027-01-17T00:00:00+03:00')}];const days=monthAvailability('2027-01',q,defaults,busy,now);assert.equal(days['2027-01-14'],'free');assert.equal(days[date],'partial');assert.equal(days['2027-01-16'],'busy');assert.equal(Object.keys(days).length,31)});
+test('travel and duration change available times',()=>{const other={from:Date.parse(date+'T00:00:00+03:00'),to:Date.parse(date+'T20:00:00+03:00')},small=quote({players:2,location:'local'},defaults),large=quote({players:40,location:'sochi'},defaults);assert.equal(monthAvailability('2027-01',small,defaults,[other],now)[date],'partial');assert.equal(monthAvailability('2027-01',large,defaults,[other],now)[date],'busy');assert.ok(slots(date,small,defaults,[other],now).length>0)});
+test('past dates and elapsed preparation time unavailable',()=>{const late=Date.parse(date+'T22:00:00+03:00'),days=monthAvailability('2027-01',q,defaults,[],late);assert.equal(days['2027-01-14'],'past');assert.equal(days[date],'busy');assert.equal(days['2027-01-16'],'free')});
+test('leap February and invalid month',()=>{assert.equal(Object.keys(monthAvailability('2028-02',q,defaults,[],now)).length,29);assert.throws(()=>monthAvailability('2027-13',q,defaults,[],now))});

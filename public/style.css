@@ -115,3 +115,18 @@ input[type=range]::-moz-range-track{height:4px;background:#51465e;border-radius:
 .customer-name{font-weight:550;margin:5px 0}
 .customer-contact{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;margin:4px auto 8px;padding:9px 12px;border-radius:8px;background:#ffcf61;color:#281c28;font-size:13px;font-weight:650;text-decoration:none}
 .customer-contact .icon{width:16px;height:16px}
+
+/* Date availability: semantic colors and two-step booking. */
+.client-calendar{gap:5px;margin:5px 0 9px}
+.client-calendar .day{border:0;border-radius:9px;font-weight:650;aspect-ratio:1;min-width:0}
+.client-calendar .availability-free{background:#1d563e;color:#b9f5ce}
+.client-calendar .availability-partial{background:#674320;color:#ffd397}
+.client-calendar .availability-busy{background:#58252e;color:#ffabb5;opacity:1;cursor:not-allowed}
+.client-calendar .availability-past,.client-calendar .availability-pending{background:#241a35;color:#80758d;opacity:.65}
+.client-calendar .day:not(:disabled):active{transform:scale(.94)}
+.availability-legend{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:10px 0 12px}
+.availability-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.availability-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend-free{background:#55bd86}.legend-partial{background:#e8a34c}.legend-busy{background:#e46573}
+.selected-date{font-size:15px;color:var(--gold);font-weight:550;margin:5px 0 8px;text-transform:capitalize}
+.calendar-back{padding:4px 8px 8px}.booking-summary .textbtn{padding:6px 4px 0;font-size:12px}.booking-calendar .slots{gap:6px}
+@media(max-width:370px){.availability-legend{gap:8px;font-size:10px}.client-calendar{gap:4px}}
