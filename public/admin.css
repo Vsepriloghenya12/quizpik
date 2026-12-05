@@ -14,3 +14,11 @@
 .admin-page #app[data-view="login"]{display:grid;place-items:center;padding:20px}.admin-login{width:min(100%,400px);background:#21182c;border-radius:14px;padding:26px 28px;text-align:left}.admin-login img{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:20px}.admin-login h1{font-size:27px;text-align:left;margin:8px 0 12px}.admin-login .muted{font-size:14px}.admin-login .primary{width:100%;margin-top:4px}.admin-login .login-error{font-size:12px;color:#ffabb5;min-height:16px;margin:6px 0}.admin-login #admin-code{font-family:ui-monospace,monospace;font-size:13px}
 @media(max-width:1100px){.admin-workspace{padding:23px 20px}.admin-page #app[data-view="admin"]{grid-template-columns:200px minmax(0,1fr)}.admin-metrics>div{padding:14px 12px}.admin-metrics strong{font-size:21px}.admin-content-calendar{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:740px){.admin-page #app[data-view="admin"]{display:block}.admin-sidebar{position:static;height:auto;min-height:0;padding:12px}.admin-brand{display:none}.admin-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.admin-menu button{font-size:12px;min-height:40px}.admin-side-bottom{padding:4px 12px 0}.admin-workspace{padding:18px 12px}.admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}.admin-metrics>div{border:0!important}.admin-top{margin-bottom:16px}.admin-page .admin-top h1{font-size:24px}.admin-content{gap:12px;grid-template-columns:minmax(0,1fr)}.admin-page #app[data-view="admin"] .panel{padding:14px}.admin-page .day{height:42px;padding:5px}.admin-page .admin-manual form,.admin-page .admin-content-settings form{grid-template-columns:minmax(0,1fr)}}
+
+.admin-content-security{max-width:560px;grid-template-columns:minmax(0,1fr)}
+.security-panel .security-intro p{margin:0 0 18px;font-size:13px;line-height:1.55}
+.security-panel #security-form{max-width:440px}
+.security-panel .formfield small{display:block;font-size:11px;margin-top:5px}
+.security-hidden{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.security-panel .security-error{font-size:13px;color:#ffabb5;margin:6px 0;min-height:18px}
+.security-panel .primary{margin-top:0}
