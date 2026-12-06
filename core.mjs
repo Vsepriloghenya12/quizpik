@@ -14,6 +14,22 @@ export function quote(p,s=defaults){const n=Number(p.players);if(!Number.isInteg
 export function interval(date,time,q){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^\d{2}:\d{2}$/.test(time))throw Error('Некорректная дата или время');const start=Date.parse(`${date}T${time}:00+03:00`);if(!Number.isFinite(start)||new Date(start+10800000).toISOString().slice(0,16)!==`${date}T${time}`)throw Error('Некорректная дата или время');return {start,end:start+q.duration*60000,from:start-q.buffer*60000,to:start+(q.duration+q.buffer)*60000};}
 export const overlaps=(a,b)=>a.from<b.to&&a.to>b.from;
 export const today=()=>new Date(Date.now()+10800000).toISOString().slice(0,10);
+// A day off is a persistent calendar block, from midnight to midnight Moscow time.
+export function closeCalendarDay(state,date,id,now=Date.now()){
+ const from=interval(date,'00:00',{duration:0,buffer:0}).start,to=from+86400000;
+ if(to<=now)throw Error('Нельзя закрыть прошедшую дату');
+ const existing=state.blocks.find(b=>b.fullDay===true&&b.date===date);
+ if(existing)return existing;
+ if(state.orders.some(o=>['request','hold','confirmed'].includes(o.status)&&
+   (o.date===date||overlaps({from,to},o))))throw Error('На эту дату уже есть заявка или бронь. Сначала урегулируйте её.');
+ const block={id,from,to,date,time:'00:00',name:'Выходной',fullDay:true};
+ state.blocks.push(block);return block;
+}
+export function reopenCalendarDay(state,date){
+ interval(date,'00:00',{duration:0,buffer:0});
+ state.blocks=state.blocks.filter(b=>!(b.fullDay===true&&b.date===date));
+ return {ok:true};
+}
 export function slots(date,q,s,busy,now=Date.now()){let [h,m]=s.open.split(':').map(Number),[eh,em]=s.close.split(':').map(Number),result=[];for(let t=h*60+m;t+q.duration<=eh*60+em;t+=30){const time=`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`,i=interval(date,time,q);if(i.from>=now&&!busy.some(b=>overlaps(i,b)))result.push(time);}return result;}
 
 export function monthAvailability(month,q,s,busy,now=Date.now()){
