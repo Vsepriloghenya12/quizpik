@@ -14,7 +14,7 @@ function clientCalendar(){
 function dateView(){
  const q=calc(),loc=cfg.locations.find(l=>l.id===p.location),summary=`<div class="booking-summary"><b>${esc(p.game==='custom'?'Индивидуальный квиз':chosenGame()?.name||'Параметры игры')}</b><p class="muted">${p.players} игроков · ${q.duration} минут · ${esc(loc.name)}</p><button class="textbtn" data-nav="calc">Изменить параметры</button></div>`;
  if(dateStep==='calendar'){
-  shell(`<div class="page-intro"><h1>Выберите дату</h1></div><section class="panel booking-calendar">${clientCalendar()}${seasonalPeriods.some(r=>r.from.slice(0,7)<=clientMonth&&r.to.slice(0,7)>=clientMonth)?`<div class="booking-summary"><b>Новогодние тарифы</b>${seasonalPeriods.filter(r=>r.from.slice(0,7)<=clientMonth&&r.to.slice(0,7)>=clientMonth).map(r=>`<p class="muted">${r.label} · +${r.percent}%</p>`).join('')}<p class="muted">С 12 января — стандартная стоимость.</p></div>`:''}</section>${summary}`);
+  shell(`<div class="page-intro"><h1>Выберите дату</h1></div><section class="panel booking-calendar">${clientCalendar()}</section>${summary}`);
   root.querySelectorAll('[data-clientday]').forEach(b=>b.onclick=()=>{p.date=b.dataset.clientday;p.time='';loadedDate='';available=[];slotError='';dateStep='time';render();window.scrollTo(0,0);loadSlots()});
   for(const [id,delta] of [['clientprev',-1],['clientnext',1]])$('#'+id).onclick=()=>{const [y,m]=clientMonth.split('-').map(Number);clientMonth=new Date(Date.UTC(y,m-1+delta,1)).toISOString().slice(0,7);monthLoaded='';monthDays={};monthError='';render();loadMonth()};
   if($('#retry-month'))$('#retry-month').onclick=loadMonth;return;
